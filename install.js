@@ -18,8 +18,9 @@
         status.hidden = false;
     }
     function showDownloads() {
-        showLink('native-download', './ReelGuardLite.ipa');
+        showLink('native-download', './ReelGuard.ipa');
         showLink('script-download', './ReelGuard.user.js');
+        showLink('orion-download', './ReelGuard-Orion.zip');
         showLink('release-notes', './RELEASE-NOTES.md');
         showLink('checksums', './SHA256SUMS.txt');
     }
@@ -90,7 +91,7 @@
             return;
         }
         retry.disabled = true;
-        for (const id of ['script-download', 'script-mirror', 'native-download', 'checksums', 'release-notes']) {
+        for (const id of ['script-download', 'script-mirror', 'native-download', 'orion-download', 'checksums', 'release-notes']) {
             const link = element(id);
             link.hidden = true;
             link.removeAttribute('href');
@@ -112,8 +113,13 @@
                 }
             }
             if (validAsset(release.assets?.['RELEASE-NOTES.md'])) showLink('release-notes', './RELEASE-NOTES.md');
-            if (!validAsset(release.assets?.['ReelGuardLite.ipa'])) throw new Error('Missing native package');
-            showLink('native-download', './ReelGuardLite.ipa');
+            if (validAsset(release.assets?.['ReelGuard-Orion.zip'])) showLink('orion-download', './ReelGuard-Orion.zip');
+            const ipa = release.assets?.['ReelGuard.ipa'];
+            const legacy = release.assets?.['ReelGuardLite.ipa'];
+            if (!validAsset(ipa) || ipa.size !== legacy?.size || ipa.sha256 !== legacy?.sha256) {
+                throw new Error('Missing or inconsistent native package');
+            }
+            showLink('native-download', './ReelGuard.ipa');
             showLink('checksums', './SHA256SUMS.txt');
             if (channel === 'local') {
                 message('Local build. Open the hosted page on your phone to add the SideStore source.');
