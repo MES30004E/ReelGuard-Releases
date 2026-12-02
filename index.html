@@ -1,4 +1,149 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>ReelGuard Lite</title></head>
-<body><main><h1>ReelGuard Lite</h1><p>The first release is in iPhone testing. The installation guide will appear here after verification.</p></main></body></html>
+<html lang="en-GB" data-channel="pending" data-version="1.2.0" data-build="3" data-minimum-ios="17.0" data-repository="MES30004E/ReelGuard-Releases">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103a32">
+  <meta name="description" content="Install the free ReelGuard Lite app on iPhone or iPad with SideStore, or use its Instagram filters in Safari.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ReelGuard Lite for iPhone and iPad</title>
+  <link rel="icon" type="image/png" href="./shield.png">
+  <link rel="stylesheet" href="./install.css">
+  <script src="./install.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to installation</a>
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="#main" aria-label="ReelGuard Lite home"><img src="./shield.png" width="36" height="36" alt="">ReelGuard <span>Lite</span></a>
+      <nav aria-label="On this page"><a href="#native">Install</a><a href="#help">Help</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="wrap hero">
+        <div class="lead">
+          <h1 id="page-title">An Instagram viewer on your terms<span>.</span></h1>
+          <p>Keep your inbox, profiles and everyday photos. Choose which Reels and recommendations to hide in ReelGuard Lite for iPhone and iPad.</p>
+          <div class="actions">
+            <a class="primary install-hero" href="#native">Install with SideStore <span aria-hidden="true">↓</span></a>
+            <a class="primary only-pending" href="./preview/1.2.0/">View acceptance preview <span aria-hidden="true">→</span></a>
+            <a class="alternative" href="#safari">Use it in Safari <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true"><div class="orbit"></div><img src="./shield.png" alt="" width="512" height="512"></div>
+      </div>
+    </section>
+    <div class="release-strip"><div class="wrap strip-content">
+      <span class="strip-label" id="channel-title">
+        <span class="only-preview">Acceptance preview</span><span class="only-pending">Stable release pending</span><span class="only-stable">Stable release</span><span class="only-local">Local build</span>
+      </span>
+      <span class="build-detail">Version 1.2.0 · Build 3</span>
+      <span>iOS / iPadOS 17.0+</span>
+    </div></div>
+
+    <div class="wrap guide-layout">
+      <section id="native" class="guide" aria-labelledby="native-title">
+        <h2 id="native-title">Install the iPhone app</h2>
+        <p class="summary">SideStore is free and uses your own Apple Account. You need a computer for the first setup. After that, you can normally update and renew the app on your phone. No Xcode or paid membership is required.</p>
+        <div class="channel-note only-preview"><strong>Testing build.</strong> Installation, renewal and signed-in Instagram still need acceptance on a physical device. <a href="../../">Visit the stable channel</a>.</div>
+        <div class="channel-note only-pending"><strong>The first stable release is being tested.</strong> For device testing, use the separate <a href="./preview/1.2.0/">acceptance preview</a>. Stable downloads will appear here after verification.</div>
+
+        <div class="install-card">
+          <h3>Already have SideStore?</h3>
+          <p>Connect to Wi-Fi and LocalDevVPN on your iPhone. Add the source, open its ReelGuard Lite listing and choose <strong>Get</strong>.</p>
+          <div id="source-actions" hidden>
+            <div class="source-buttons">
+              <a class="script-link" id="add-source">Add to SideStore <span aria-hidden="true">↗</span></a>
+              <button id="copy-source" class="button-secondary" type="button">Copy source URL</button>
+            </div>
+            <div class="source-field">
+              <label for="source-url">SideStore source URL</label>
+              <input id="source-url" type="url" readonly spellcheck="false" autocapitalize="off">
+            </div>
+            <p id="copy-result" class="feedback" role="status"></p>
+            <p class="small">If SideStore stays closed, open its Sources screen and paste this address to add it manually. <a id="source-fallback">View the source file</a>.</p>
+          </div>
+          <p class="only-pending small">The stable source has no app to install yet.</p>
+          <p id="release-status" role="status" tabindex="-1" hidden></p>
+          <button id="retry-metadata" type="button" class="button-secondary" hidden>Retry release check</button>
+          <noscript><p>Enable JavaScript to check this channel’s files and show its install links.</p></noscript>
+        </div>
+
+        <details id="new-setup" class="how-to">
+          <summary>Set up SideStore for the first time</summary>
+          <ol class="steps">
+            <li><div><h3>Prepare your phone and computer</h3>
+              <p>Use a passcode-enabled iPhone or iPad, Wi-Fi and a USB data cable. Install LocalDevVPN on the phone using an official link in the prerequisites. This step ordinarily needs App Store access.</p>
+              <a class="step-link" href="https://docs.sidestore.io/docs/installation/prerequisites">SideStore prerequisites ↗</a></div></li>
+            <li><div><h3>Install SideStore from your computer</h3>
+              <p>Get iloader for your computer. Connect and trust your unlocked phone. In iloader, choose the device, sign in privately with your Apple Account and select <strong>Install SideStore (Stable)</strong>. iloader sets up pairing for you.</p>
+              <p>On Mac, the universal iloader 2.4.3 binary targets High Sierra 10.13+ on Intel and Big Sur 11+ on Apple silicon. Check the requirements if you choose a newer installer.</p>
+              <a class="step-link" href="https://iloader.app/">Official iloader downloads ↗</a></div></li>
+            <li><div><h3>Finish setup on your phone</h3>
+              <p>In Settings, trust your developer app under <strong>General → VPN &amp; Device Management</strong>. Enable <strong>Privacy &amp; Security → Developer Mode</strong> and complete Apple’s restart prompts. Connect LocalDevVPN, open SideStore with the same Apple Account, then refresh SideStore in <strong>My Apps</strong>.</p>
+              <a class="step-link" href="https://docs.sidestore.io/docs/installation/install">Follow the guide for your iOS version ↗</a></div></li>
+            <li><div><h3>Add ReelGuard Lite</h3><p>Return to this page on your phone. Use the source button above, confirm the source in SideStore, then install ReelGuard Lite.</p></div></li>
+          </ol>
+        </details>
+        <details class="how-to"><summary>Install from an IPA file instead</summary>
+          <div class="answer"><p>Save the file to Files on your phone. In SideStore, choose <strong>My Apps → +</strong> and select it. Keep the Safari extension if you want the built-in Safari filter. The native viewer works independently.</p>
+            <a class="step-link" id="native-download" hidden>Download ReelGuard Lite IPA ↓</a>
+            <p class="only-pending">The stable IPA will be available after device verification.</p>
+          </div>
+        </details>
+      </section>
+      <aside class="side" aria-label="Using the app">
+        <section class="check-card">
+          <h2>Your first session</h2>
+          <p>Choose <strong>Protection → Reels only</strong>. Open the protected viewer and sign in on Instagram. Open an ordinary post and your inbox, then try a Reel. Pause protection to bring it back.</p>
+          <p>Use <strong>Content rules → Advanced</strong> to adjust individual filters. Tap <strong>Easy</strong> to hide the extra controls.</p>
+        </section>
+        <section class="release-box">
+          <h2>Release details</h2>
+          <p class="only-pending">No stable version is available yet.</p>
+          <a id="release-notes" hidden>Release notes <span aria-hidden="true">↗</span></a>
+          <a id="checksums" hidden>File checksums <span aria-hidden="true">↗</span></a>
+          <a id="history" hidden>Release history <span aria-hidden="true">↗</span></a>
+        </section>
+      </aside>
+
+      <section id="safari" class="native" aria-labelledby="safari-title">
+        <h2 id="safari-title">Prefer Safari?</h2>
+        <p>Use the same filters on Instagram’s website with the free Userscripts extension. Setup is entirely on your phone, with no weekly signing renewal. The standalone viewer comes with the native app.</p>
+        <details><summary>Set up the Safari userscript</summary>
+          <div class="answer"><ol>
+            <li>Get <a href="https://apps.apple.com/app/userscripts/id1463298887">Userscripts by Justin Wasack</a>. Open it once and keep its local scripts folder.</li>
+            <li>In <strong>Settings → Apps → Safari → Extensions → Userscripts</strong>, turn on <strong>Allow Extension</strong>. On iOS 17, Safari is directly in Settings.</li>
+            <li>Open this page in Safari. Open the script below, then choose <strong>Page Menu → Userscripts</strong> and confirm. If Safari downloads the file, move <strong>ReelGuard.user.js</strong> into the folder shown by Userscripts.</li>
+            <li>Open <a href="https://www.instagram.com/">Instagram in Safari</a>, grant Userscripts site access and reload. Tap the jade shield. Use one ReelGuard filter installation per Safari profile.</li>
+          </ol><a class="script-link" id="script-download" hidden>Open ReelGuard script ↗</a><p class="only-pending">The stable script will be available after verification.</p></div>
+        </details>
+      </section>
+      <section id="help" class="help" aria-labelledby="help-title">
+        <h2 id="help-title">Updates &amp; help</h2>
+        <details><summary>Keep the app signed for another seven days</summary><div class="answer">
+          <p>In SideStore’s <strong>My Apps</strong>, check the days remaining. Connect Wi-Fi and LocalDevVPN, then refresh both SideStore and ReelGuard before expiry. Disconnect the VPN when finished. Background refresh depends on iOS, Wi-Fi and the VPN being available.</p>
+          <p>After expiry, reopen SideStore if you can and refresh. If SideStore itself has expired, use iloader again with the same account and keep the existing apps and their data. A device update or reset can require a new pairing file. <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore troubleshooting ↗</a></p>
+        </div></details>
+        <details><summary>Check for and install new versions</summary><div class="answer">
+          <p>A signing refresh renews the installed copy. To get a newer release, check for updates in ReelGuard Settings, then install the available version in SideStore. ReelGuard’s automatic checks and notifications are optional. They require a successful check while the app is active.</p>
+          <p>Keep the same source, bundle identity and Apple Account when updating. Export settings first if you plan to change installations. For Safari, replace the same script file in Userscripts, then reload Instagram.</p>
+        </div></details>
+        <details><summary>What if I hit a signing limit?</summary><div class="answer">
+          <p>A free Apple Account allows three active apps including SideStore, with up to ten App IDs in seven days. The ReelGuard app and its Safari extension have separate identifiers. If offered a choice to remove the extension, removing it disables built-in Safari filtering. The protected viewer remains available. <a href="https://docs.sidestore.io/docs/faq">SideStore FAQ ↗</a></p>
+        </div></details>
+        <details><summary>My sign-in or Safari filter needs help</summary><div class="answer">
+          <p>In the native viewer, tap Reload. If a verification panel stays blank, use <strong>Viewer options → Open Instagram sign-in</strong>. Your browser uses its own Instagram session.</p>
+          <p>For a missing Safari shield, check the Userscripts folder, enable its extension in your Safari profile and allow it on Instagram. Reload the tab. The extension covers Safari on iOS and iPadOS. The native viewer works inside ReelGuard. Instagram’s own app and Chrome and Firefox on iOS are outside both.</p>
+        </div></details>
+        <details><summary>Privacy and removing ReelGuard</summary><div class="answer">
+          <p>ReelGuard filters page elements locally. Instagram handles sign-in. Your Apple Account is used in iloader and SideStore. Keep your passwords, verification codes and pairing file private. GitHub receives ordinary connection details, including your IP address, when you open this site, download a file or run an update check. This site uses no tracking or analytics.</p>
+          <p>Export settings you want to keep before deleting the native app. Delete ReelGuard from your Home Screen to remove its app data and viewer session. For Userscripts, turn off ReelGuard, remove its script from your chosen folder and reload Instagram.</p>
+        </div></details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap foot"><span>ReelGuard Lite</span><a href="#main">Back to top ↑</a></div></footer>
+</body></html>

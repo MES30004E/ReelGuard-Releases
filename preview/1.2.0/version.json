@@ -1,0 +1,30 @@
+{
+  "assets": {
+    "RELEASE-NOTES.md": {
+      "sha256": "d1ca75f770d0c3d7aa9a95e7bb2257036fb9b74cb7cd7f160a62efc4004547cc",
+      "size": 1503
+    },
+    "ReelGuard.meta.js": {
+      "sha256": "258ec39be3f1bc74d62077d412076f0641d8781b360d9eeeba10f4e3f427ad78",
+      "size": 608
+    },
+    "ReelGuard.user.js": {
+      "sha256": "d485b2bd4ac8d0d6fe5653a3d3b206440b112463d78169e90a1a7f7b735b3991",
+      "size": 66414
+    },
+    "ReelGuardLite.ipa": {
+      "sha256": "945db45b9e4264b205c391890d20fa0474722c6e532553591b81cfe316ccac38",
+      "size": 8371376
+    }
+  },
+  "buildVersion": "3",
+  "bundleIdentifier": "com.reelguard.personal.lite",
+  "channel": "preview",
+  "minimumIOS": "17.0",
+  "notes": "# ReelGuard Lite 1.2.0\n\nMinimum iOS: 17.0\nRelease date: 2026-12-03\n\nReelGuard Lite brings your chosen Instagram filters into a protected viewer on iPhone and iPad. Install it through the ReelGuard SideStore source. Safari with Userscripts is also available.\n\n- Reels only keeps the ordinary feed, profiles and inbox. Recommended also hides identifiable recommendations. Advanced offers separate switches for feeds, Stories, search suggestions and media.\n- Turning protection off or pausing restores hidden content. Settings and profiles stay on the device. The viewer and browser installations have independent settings.\n- In the native app, the viewer allows Instagram to load its embedded verification panel and offers recovery if the provider returns an error. Reload shows progress and requests a fresh copy. If a sign-in form needs a fresh start, choose **Open Instagram sign-in**.\n- On iPhone and iPad, **Protection → Content rules → Easy** hides the advanced controls and preserves your filter choices.\n- Build 3 adds Software Update, a SideStore installation guide, and a compact iPhone viewer with a stop-loading control.\n- This release bundles its rules. Installing newer executable code takes an explicit action. Signing renewal applies only to the native app.\n\nQualification uses synthetic pages and local devices or simulators. Signed-in Instagram and installation using the App Store manager and SideStore need a physical-device check. Instagram changes can affect individual filters.\n",
+  "releaseDate": "2026-12-03",
+  "repository": "MES30004E/ReelGuard-Releases",
+  "schemaVersion": 1,
+  "tag": "v1.2.0",
+  "version": "1.2.0"
+}
