@@ -66,11 +66,19 @@
     function validAsset(asset) {
         return asset && Number.isSafeInteger(asset.size) && asset.size > 0 && /^[a-f\d]{64}$/i.test(asset.sha256);
     }
+    const github = 'https://github.com/' + repository;
+    const previewFolder = '/gh-pages/preview/' + version + '/';
     async function check(event) {
         status.hidden = true;
         if (!semver.test(version) || !['local', 'pending', 'preview', 'stable'].includes(channel)) {
             message('Open the generated installation page to get ReelGuard.');
             return;
+        }
+        if (validRepo && channel !== 'local') {
+            const stable = channel === 'stable';
+            const guide = stable ? '/releases/tag/v' + version : '/blob' + previewFolder + 'RELEASE-NOTES.md';
+            element('github-guide').textContent = (stable ? 'Recovery guide' : 'Preview recovery guide') + ' on GitHub ↗';
+            showLink('github-guide', github + guide);
         }
         if (channel === 'pending') {
             if (validRepo) showLink('history', 'https://github.com/' + repository + '/releases');
@@ -82,7 +90,7 @@
             return;
         }
         retry.disabled = true;
-        for (const id of ['script-download', 'native-download', 'checksums', 'release-notes']) {
+        for (const id of ['script-download', 'script-mirror', 'native-download', 'checksums', 'release-notes']) {
             const link = element(id);
             link.hidden = true;
             link.removeAttribute('href');
@@ -95,7 +103,14 @@
                 || (channel !== 'local' && (!validRepo || release.repository !== repository))) {
                 throw new Error('Inconsistent build');
             }
-            if (validAsset(release.assets?.['ReelGuard.user.js'])) showLink('script-download', './ReelGuard.user.js');
+            if (validAsset(release.assets?.['ReelGuard.user.js'])) {
+                showLink('script-download', './ReelGuard.user.js');
+                if (channel === 'preview') {
+                    showLink('script-mirror', 'https://raw.githubusercontent.com/' + repository + previewFolder + 'ReelGuard.user.js');
+                } else if (channel === 'stable') {
+                    showLink('script-mirror', github + '/releases/download/v' + version + '/ReelGuard.user.js');
+                }
+            }
             if (validAsset(release.assets?.['RELEASE-NOTES.md'])) showLink('release-notes', './RELEASE-NOTES.md');
             if (!validAsset(release.assets?.['ReelGuardLite.ipa'])) throw new Error('Missing native package');
             showLink('native-download', './ReelGuardLite.ipa');

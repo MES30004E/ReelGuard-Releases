@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-channel="pending" data-version="1.2.0" data-build="3" data-minimum-ios="17.0" data-repository="MES30004E/ReelGuard-Releases">
+<html lang="en-GB" data-channel="pending" data-version="1.2.1" data-build="4" data-minimum-ios="17.0" data-repository="MES30004E/ReelGuard-Releases">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,7 @@
   <header class="mast">
     <div class="wrap topbar">
       <a class="brand" href="#main" aria-label="ReelGuard Lite home"><img src="./shield.png" width="36" height="36" alt="">ReelGuard <span>Lite</span></a>
-      <nav aria-label="On this page"><a href="#native">Install</a><a href="#help">Help</a></nav>
+      <nav aria-label="On this page"><a href="#choices">Setups</a><a href="#help">Help</a></nav>
     </div>
   </header>
   <main id="main">
@@ -28,8 +28,8 @@
           <p>Keep your inbox, profiles and everyday photos. Choose which Reels and recommendations to hide in ReelGuard Lite for iPhone and iPad.</p>
           <div class="actions">
             <a class="primary install-hero" href="#native">Install with SideStore <span aria-hidden="true">↓</span></a>
-            <a class="primary only-pending" href="./preview/1.2.0/">View acceptance preview <span aria-hidden="true">→</span></a>
-            <a class="alternative" href="#safari">Use it in Safari <span aria-hidden="true">↘</span></a>
+            <a class="primary only-pending" href="./preview/1.2.1/">View acceptance preview <span aria-hidden="true">→</span></a>
+            <a class="alternative" href="#choices">Compare setups <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="art" aria-hidden="true"><div class="orbit"></div><img src="./shield.png" alt="" width="512" height="512"></div>
@@ -39,16 +39,24 @@
       <span class="strip-label" id="channel-title">
         <span class="only-preview">Acceptance preview</span><span class="only-pending">Stable release pending</span><span class="only-stable">Stable release</span><span class="only-local">Local build</span>
       </span>
-      <span class="build-detail">Version 1.2.0 · Build 3</span>
-      <span>iOS / iPadOS 17.0+</span>
+      <span class="build-detail">Version 1.2.1 · Build 4</span>
+      <span>Native app · iOS / iPadOS 17.0+</span>
     </div></div>
 
     <div class="wrap guide-layout">
+      <section id="choices" class="choices" aria-labelledby="choices-title">
+        <h2 id="choices-title">Where do you use Instagram?</h2>
+        <div class="choice-grid">
+          <a class="choice" href="#native"><strong>Native viewer</strong><span>A dedicated iPhone and iPad app. Install with SideStore and refresh free signing every seven days.</span><b>Set up the app <i aria-hidden="true">↓</i></b></a>
+          <a class="choice" href="#safari"><strong>Safari only</strong><span>Filter Instagram in a Safari tab. The free App Store Userscripts extension runs it without weekly renewal.</span><b>Set up Safari <i aria-hidden="true">↓</i></b></a>
+          <a class="choice" href="#both"><strong>Both</strong><span>Use the native viewer day to day. Keep Safari ready to use while the app’s signing is being renewed.</span><b>Set up a backup <i aria-hidden="true">↓</i></b></a>
+        </div>
+      </section>
       <section id="native" class="guide" aria-labelledby="native-title">
-        <h2 id="native-title">Install the iPhone app</h2>
-        <p class="summary">SideStore is free and uses your own Apple Account. You need a computer for the first setup. After that, you can normally update and renew the app on your phone. No Xcode or paid membership is required.</p>
+        <h2 id="native-title">Install the native viewer</h2>
+        <p class="summary">The viewer includes its filters. SideStore is free and uses your own Apple Account. You need a computer for the first setup. After that, you can normally update and renew the app on your phone. No Xcode or paid membership is required.</p>
         <div class="channel-note only-preview"><strong>Testing build.</strong> Installation, renewal and signed-in Instagram still need acceptance on a physical device. <a href="../../">Visit the stable channel</a>.</div>
-        <div class="channel-note only-pending"><strong>The first stable release is being tested.</strong> For device testing, use the separate <a href="./preview/1.2.0/">acceptance preview</a>. Stable downloads will appear here after verification.</div>
+        <div class="channel-note only-pending"><strong>The first stable release is being tested.</strong> For device testing, use the separate <a href="./preview/1.2.1/">acceptance preview</a>. Stable downloads will appear here after verification.</div>
 
         <div class="install-card">
           <h3>Already have SideStore?</h3>
@@ -110,19 +118,54 @@
       </aside>
 
       <section id="safari" class="native" aria-labelledby="safari-title">
-        <h2 id="safari-title">Prefer Safari?</h2>
-        <p>Use the same filters on Instagram’s website with the free Userscripts extension. Setup is entirely on your phone, with no weekly signing renewal. The standalone viewer comes with the native app.</p>
-        <details><summary>Set up the Safari userscript</summary>
+        <h2 id="safari-title">Filter Instagram in Safari</h2>
+        <p>Use the same filters and profiles directly on Instagram’s website. Set up Userscripts once on your phone or iPad. Keep it installed and authorised in the Safari profile you use. On future visits, open Instagram directly in Safari.</p>
+        <details id="safari-setup"><summary>Install the script and check the shield</summary>
           <div class="answer"><ol>
-            <li>Get <a href="https://apps.apple.com/app/userscripts/id1463298887">Userscripts by Justin Wasack</a>. Open it once and keep its local scripts folder.</li>
-            <li>In <strong>Settings → Apps → Safari → Extensions → Userscripts</strong>, turn on <strong>Allow Extension</strong>. On iOS 17, Safari is directly in Settings.</li>
-            <li>Open this page in Safari. Open the script below, then choose <strong>Page Menu → Userscripts</strong> and confirm. If Safari downloads the file, move <strong>ReelGuard.user.js</strong> into the folder shown by Userscripts.</li>
-            <li>Open <a href="https://www.instagram.com/">Instagram in Safari</a>, grant Userscripts site access and reload. Tap the jade shield. Use one ReelGuard filter installation per Safari profile.</li>
-          </ol><a class="script-link" id="script-download" hidden>Open ReelGuard script ↗</a><p class="only-pending">The stable script will be available after verification.</p></div>
+            <li>Install the free <a href="https://apps.apple.com/app/userscripts/id1463298887">App Store Userscripts by Justin Wasack</a>. Open it once and note its scripts folder. Pick a local folder to keep the script on this device.</li>
+            <li>In <strong>Settings → Apps → Safari → Extensions → Userscripts</strong>, turn on <strong>Allow Extension</strong> for your Safari profile. On iOS 17, Safari is directly in Settings. Turn off the bundled ReelGuard Lite extension for this profile if you installed it.</li>
+            <li>Open this guide in Safari, then open the ReelGuard script below. Choose <strong>Page Menu → Userscripts → Tap to install</strong> and confirm. Allow access to this download page if prompted.</li>
+            <li>Using Files instead? Save <strong>ReelGuard.user.js</strong> to the folder shown by Userscripts. You can also export it from the native app under <strong>Settings → Installation &amp; recovery → Set up Safari backup</strong>. After copying or replacing the file, open Userscripts in Safari’s Page Menu once and let the popup finish loading.</li>
+            <li>Type <strong>instagram.com</strong> into Safari’s address bar. In Page Menu, allow Userscripts on this website and reload. Tap the jade shield, choose <strong>Reels only</strong> and try opening a Reel. Pause and try again. Your inbox and ordinary photos should still open.</li>
+          </ol><a class="script-link" id="script-download" hidden>Open ReelGuard script ↗</a><p class="only-pending">The stable script will appear after verification. For testing, use the <a href="./preview/1.2.1/#safari">Safari instructions for the acceptance preview</a>.</p>
+          <p><a class="step-link" href="https://github.com/quoid/userscripts#installation">Userscripts installation instructions ↗</a></p></div>
+        </details>
+        <details><summary>Manage Safari filters and updates</summary><div class="answer">
+          <p>Tap the jade shield to change profiles, pause or resume. Choose <strong>Settings</strong> to adjust individual filters, glass intensity or shield position. Choose <strong>Fewer settings</strong> to return to the easy view. Your choices stay in Userscripts on this device.</p>
+          <p>Under <strong>Settings → Updates</strong>, check manually or turn on weekly checks. When a new stable version is available, approve the update in Userscripts. If replacing the file in Files, keep the exact filename and open the Userscripts popup once until it finishes loading. Reload Instagram and check the shield. Save a backup before replacing or restoring a previous version. Filtering continues with the installed rules when GitHub is unavailable.</p>
+        </div></details>
+      </section>
+      <section id="both" class="native" aria-labelledby="both-title">
+        <h2 id="both-title">Keep Safari as a backup</h2>
+        <p>Set up both while the viewer is working. You can later open Instagram in Safari yourself, even if you cannot launch ReelGuard Lite or SideStore.</p>
+        <ol class="combo-steps">
+          <li><a href="#native">Install and test the native viewer.</a> Sign in to Instagram within the viewer.</li>
+          <li><a href="#safari">Set up App Store Userscripts in Safari.</a> Turn off ReelGuard Lite’s bundled Safari extension for this profile. Leave Userscripts enabled. The native viewer keeps its own filters.</li>
+          <li>Sign in separately in a regular Safari tab. Tap the jade shield and check a Reel with protection on, then paused. Save Instagram as a Safari favourite for later.</li>
+        </ol>
+        <details id="transfer"><summary>Move filter settings between the viewer and Safari</summary>
+          <div class="answer"><p><strong>Viewer to Safari.</strong> In <strong>Settings → Installation &amp; recovery → Export protection settings</strong>, save the file. In the Safari shield, open <strong>Settings → Backup and recovery → Choose settings file</strong>. Review the preview and confirm. You can also paste its contents and choose <strong>Preview import</strong>.</p>
+          <p><strong>Safari to viewer.</strong> In the same shield menu, choose <strong>Save shared filters</strong>. In ReelGuard, open <strong>Settings → Installation &amp; recovery → Import protection settings</strong>, select the file, review it and confirm.</p>
+          <p>The transfer includes protection, profile, individual filters, pause length, glass intensity and Easy or Advanced mode. Each installation keeps its own Instagram login, cookies, active pause and update preferences. Save a full browser backup from the shield to recover Safari-specific choices.</p></div>
+        </details>
+        <details id="launcher"><summary>Add ReelGuard Safari to the Home Screen</summary>
+          <div class="answer"><p>On iOS or iPadOS 26 or later, use this option if Safari is your default browser. In a normal Safari tab, open Instagram and verify the jade shield first.</p>
+          <ol><li>Choose <strong>Share → Add to Home Screen</strong>.</li><li>Turn <strong>Open as Web App</strong> off, name the bookmark <strong>ReelGuard Safari</strong> and tap <strong>Add</strong>.</li><li>Tap the new icon. Check that it opens a Safari tab, then tap the shield to confirm your profile.</li></ol>
+          <p>Home Screen bookmarks use your default browser. <a href="https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#every-site-can-be-a-web-app-on-ios-and-ipados">About Home Screen web apps ↗</a></p>
+          <p><strong>Use Safari with a different default browser or a custom icon.</strong> Save Instagram with <strong>Share → Add Bookmark</strong> in Safari. In Shortcuts, create a shortcut, add Safari’s <strong>Open Bookmark</strong> action and select that bookmark. Name it <strong>ReelGuard Safari</strong>. In the shortcut’s details, choose <strong>Add to Home Screen</strong>. For the jade icon, save the image below, tap the icon in Shortcuts and use <strong>Choose File</strong>.</p>
+          <a class="step-link" href="./shield.png" download="ReelGuard-Safari.png">Save the jade shield icon ↓</a>
+          <p>Tap the shortcut and check for a regular Safari tab in your chosen profile, then tap the shield. The shortcut still needs a device check with another default browser. You can always open the saved bookmark in Safari yourself. <a href="https://support.apple.com/en-us/guide/shortcuts/apd735880972/ios">Apple’s shortcut and icon instructions ↗</a></p></div>
         </details>
       </section>
       <section id="help" class="help" aria-labelledby="help-title">
         <h2 id="help-title">Updates &amp; help</h2>
+        <details id="recovery"><summary>The native app has expired</summary><div class="answer">
+          <p>Open Safari yourself, visit <strong>instagram.com</strong> in your prepared profile and check the jade shield. App Store Userscripts runs the saved script independently of ReelGuard Lite and SideStore. A copy of Userscripts signed with a free Personal Team also needs renewal.</p>
+          <p>If you are setting up Safari now, follow the <a href="#safari">Safari guide</a>. Bookmark <a href="https://github.com/quoid/userscripts#installation">the official Userscripts instructions</a> and this version’s GitHub recovery guide outside ReelGuard. While the viewer works, use <strong>Settings → Installation &amp; recovery → Save offline recovery guide</strong> to keep instructions in Files.</p>
+          <a class="step-link" id="github-guide" hidden></a>
+          <a class="step-link" id="script-mirror" hidden>Get this version’s script from GitHub ↗</a>
+          <p>For the native app, check SideStore’s <strong>My Apps</strong> for actual signing status. Use the renewal steps below. An expired app cannot start a recovery flow for you.</p>
+        </div></details>
         <details><summary>Keep the app signed for another seven days</summary><div class="answer">
           <p>In SideStore’s <strong>My Apps</strong>, check the days remaining. Connect Wi-Fi and LocalDevVPN, then refresh both SideStore and ReelGuard before expiry. Disconnect the VPN when finished. Background refresh depends on iOS, Wi-Fi and the VPN being available.</p>
           <p>After expiry, reopen SideStore if you can and refresh. If SideStore itself has expired, use iloader again with the same account and keep the existing apps and their data. A device update or reset can require a new pairing file. <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore troubleshooting ↗</a></p>

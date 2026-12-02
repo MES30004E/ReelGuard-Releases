@@ -47,6 +47,17 @@ h1 span { color: #83e0b3 }
 .orbit::before,.orbit::after { content: ""; inset: -13% }
 .orbit::after { inset: -26%; opacity: .62 }
 .guide-layout { display: grid; align-items: start; grid-template-columns: minmax(0, 1.8fr) minmax(15rem,.93fr); column-gap: clamp(2.5rem, 8vw, 7rem); row-gap: 3rem; padding-block: clamp(2.6rem, 6vw, 5.2rem); }
+.choices { grid-column: 1 / -1 }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13.5rem),1fr)); gap: .8rem; margin-top: 1.25rem }
+.choice { display: flex; flex-direction: column; padding: 1.15rem 1.25rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 1.05rem; text-decoration: none }
+.choice:first-child { background: linear-gradient(130deg,var(--wash),var(--surface)) }
+.choice:hover { border-color: var(--accent) }
+.choice strong { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.035em }
+.choice span { color: var(--soft); padding-block: .45rem .85rem; line-height: 1.44 }
+.choice b { margin-top: auto; color: var(--accent); font-size: .94rem }
+.choice i { margin-inline-start: .3rem; font-style: normal }
+.combo-steps { max-width: 51rem; padding-inline-start: 1.4rem; color: var(--soft) }
+.combo-steps li + li { margin-top: .5rem }
 h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); letter-spacing: -.055em; font-weight: 640 }
 h3 { font-size: 1.2rem; letter-spacing: -.025em; font-weight: 680 }
 .summary, .native > p { margin-top: .75rem; color: var(--soft) }
