@@ -4,6 +4,7 @@
     const element = id => document.getElementById(id);
     const status = element('release-status');
     const retry = element('retry-metadata');
+    const ipaName = element('native-download').download;
     const semver = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/;
     const validRepo = typeof repository === 'string'
         && /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?\/[a-z\d][a-z\d._-]{0,99}$/i.test(repository)
@@ -18,7 +19,7 @@
         status.hidden = false;
     }
     function showDownloads() {
-        showLink('native-download', './ReelGuard.ipa');
+        showLink('native-download', './' + ipaName);
         showLink('script-download', './ReelGuard.user.js');
         showLink('orion-download', './ReelGuard-Orion.zip');
         showLink('release-notes', './RELEASE-NOTES.md');
@@ -40,12 +41,13 @@
         const catalog = await readMetadata('./source.json');
         const app = catalog?.apps?.[0];
         const latest = app?.versions?.[0];
-        const ipa = release.assets['ReelGuardLite.ipa'];
-        const download = channel === 'preview' ? new URL('ReelGuardLite.ipa', source).href
-            : 'https://github.com/' + repository + '/releases/download/v' + version + '/ReelGuardLite.ipa';
-        if (catalog?.sourceURL !== source || catalog.apps?.length !== 1 || app?.bundleIdentifier !== release.bundleIdentifier
+        const ipa = release.assets[ipaName];
+        const download = channel === 'preview' ? new URL(ipaName, source).href
+            : 'https://github.com/' + repository + '/releases/download/v' + version + '/' + ipaName;
+        if (catalog?.sourceURL !== source || catalog.apps?.length !== 1 || app?.name !== 'ReelGuard'
+            || app.bundleIdentifier !== release.bundleIdentifier
             || !latest || latest.version !== version || latest.buildVersion !== build || latest.minOSVersion !== minimumIos
-            || latest.size !== ipa.size || latest.sha256 !== ipa.sha256 || latest.downloadURL !== download) {
+            || app.downloadURL !== download || latest.size !== ipa.size || latest.sha256 !== ipa.sha256 || latest.downloadURL !== download) {
             throw new Error('Inconsistent SideStore source');
         }
         showLink('add-source', 'sidestore://source?url=' + encodeURIComponent(source));
@@ -114,12 +116,10 @@
             }
             if (validAsset(release.assets?.['RELEASE-NOTES.md'])) showLink('release-notes', './RELEASE-NOTES.md');
             if (validAsset(release.assets?.['ReelGuard-Orion.zip'])) showLink('orion-download', './ReelGuard-Orion.zip');
-            const ipa = release.assets?.['ReelGuard.ipa'];
-            const legacy = release.assets?.['ReelGuardLite.ipa'];
-            if (!validAsset(ipa) || ipa.size !== legacy?.size || ipa.sha256 !== legacy?.sha256) {
-                throw new Error('Missing or inconsistent native package');
+            if (!validAsset(release.assets?.[ipaName])) {
+                throw new Error('Missing native package');
             }
-            showLink('native-download', './ReelGuard.ipa');
+            showLink('native-download', './' + ipaName);
             showLink('checksums', './SHA256SUMS.txt');
             if (channel === 'local') {
                 message('Local build. Open the hosted page on your phone to add the SideStore source.');
