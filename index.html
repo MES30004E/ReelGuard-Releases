@@ -55,7 +55,7 @@
       </section>
       <section id="native" class="guide" aria-labelledby="native-title">
         <h2 id="native-title">Install the native viewer</h2>
-        <p class="summary">The viewer includes its filters. SideStore is free and uses your own Apple Account. You need a computer for the first setup. After that, you can normally update and renew the app on your phone. Your first session needs only the installed ReelGuard app.</p>
+        <p class="summary">The viewer includes its filters. You can read this guide and download ReelGuard without a GitHub account. Installing the app requires SideStore and your own Apple Account. Set up SideStore once on a computer, then use it on your phone to install, update and renew ReelGuard.</p>
         <div class="channel-note only-preview"><strong>Testing build.</strong> Installation, renewal and signed-in Instagram still need acceptance on a physical device. <a href="../../">Visit the stable channel</a>.</div>
         <div class="channel-note only-pending"><strong>The first stable release is being tested.</strong> For device testing, use the separate <a href="./preview/1.3.1/">acceptance preview</a>. Stable downloads will appear here after verification.</div>
 
@@ -72,7 +72,7 @@
               <input id="source-url" type="url" readonly spellcheck="false" autocapitalize="off">
             </div>
             <p id="copy-result" class="feedback" role="status"></p>
-            <p class="small">If SideStore stays closed, open its Sources screen and paste this address to add it manually. <a id="source-fallback">View the source file</a>.</p>
+            <p class="small">If SideStore stays closed, copy the address and add it from SideStore’s Sources screen. The IPA download below is another way to install through SideStore. <a id="source-fallback">View the source file</a>.</p>
           </div>
           <p class="only-pending small">The stable source has no app to install yet.</p>
           <p id="release-status" role="status" tabindex="-1" hidden></p>
@@ -88,7 +88,6 @@
               <a class="step-link" href="https://docs.sidestore.io/docs/installation/prerequisites">SideStore prerequisites ↗</a></div></li>
             <li><div><h3>Install SideStore from your computer</h3>
               <p>Get iloader for your computer. Connect and trust your unlocked phone. In iloader, choose the device, sign in privately with your Apple Account and select <strong>Install SideStore (Stable)</strong>. iloader sets up pairing for you.</p>
-              <p>On Mac, the universal iloader 2.4.3 binary targets High Sierra 10.13+ on Intel and Big Sur 11+ on Apple silicon. Check the requirements if you choose a newer installer.</p>
               <a class="step-link" href="https://iloader.app/">Official iloader downloads ↗</a></div></li>
             <li><div><h3>Finish setup on your phone</h3>
               <p>In Settings, trust your developer app under <strong>General → VPN &amp; Device Management</strong>. Enable <strong>Privacy &amp; Security → Developer Mode</strong> and complete Apple’s restart prompts. Connect LocalDevVPN, open SideStore with the same Apple Account, then refresh SideStore in <strong>My Apps</strong>.</p>
@@ -96,7 +95,7 @@
             <li><div><h3>Add ReelGuard</h3><p>Return to this page on your phone. Use the source button above, confirm the source in SideStore, then install ReelGuard.</p></div></li>
           </ol>
         </details>
-        <details class="how-to"><summary>Install from an IPA file instead</summary>
+        <details class="how-to" id="download"><summary>Download the IPA to install with SideStore</summary>
           <div class="answer"><p>Save the file to Files on your phone. In SideStore, choose <strong>My Apps → +</strong> and select it. Keep the Safari extension if you want the built-in Safari filter. The native viewer works independently.</p>
             <a class="step-link" id="native-download" download="ReelGuard.ipa" hidden>Download ReelGuard IPA ↓</a>
             <p class="only-pending">The stable IPA will be available after device verification.</p>
@@ -201,7 +200,7 @@
         </div></details>
         <details><summary>Check for and install new versions</summary><div class="answer">
           <p>A signing refresh renews the installed copy. To get a newer release, check for updates in ReelGuard Settings, then install the available version in SideStore. ReelGuard’s automatic checks and notifications are optional. They require a successful check while the app is active.</p>
-          <p>Keep the same source, bundle identity and Apple Account when updating. Export settings first if you plan to change installations. For Safari, replace the same script file in Userscripts, then reload Instagram.</p>
+          <p>Keep the same Apple Account and leave the existing app installed to preserve its data. For a newer acceptance preview, add that preview’s source. For Safari, replace the script under the same filename in Userscripts, then reload Instagram.</p>
         </div></details>
         <details><summary>What if I hit a signing limit?</summary><div class="answer">
           <p>A free Apple Account allows three active apps including SideStore, with up to ten App IDs in seven days. The ReelGuard app and its Safari extension have separate identifiers. If offered a choice to remove the extension, removing it disables built-in Safari filtering. The protected viewer remains available. <a href="https://docs.sidestore.io/docs/faq">SideStore FAQ ↗</a></p>

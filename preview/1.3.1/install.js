@@ -137,7 +137,7 @@
             if (element('native-download').hidden) {
                 message('The release details could not be verified. Check your connection and try again.');
             } else {
-                message('The SideStore source is unavailable. Retry, or open “Install from an IPA file instead” below.');
+                message('The SideStore source is unavailable. Retry, or open “Download the IPA to install with SideStore” below.');
             }
             retry.hidden = false;
         } finally {
