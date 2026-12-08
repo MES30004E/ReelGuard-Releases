@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103a32">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Automatic signing refresh · ReelGuard</title>
+  <link rel="icon" href="../shield.png">
+  <link rel="stylesheet" href="../install.css">
+</head>
+<body>
+  <header class="mast"><div class="wrap topbar">
+    <a class="brand" href="../"><img src="../shield.png" width="36" height="36" alt="">ReelGuard</a>
+    <nav aria-label="Navigation"><a href="../">Installation guide</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="intro"><div class="wrap hero"><div class="lead">
+      <h1>Keep ReelGuard signed<span>.</span></h1>
+      <p>Optional automatic signing refresh using Apple Shortcuts, SideStore and LocalDevVPN. This renews signing; it does not install new ReelGuard versions.</p>
+    </div><div class="art" aria-hidden="true"><img src="../shield.png" alt="" width="512" height="512"></div></div></section>
+    <div class="wrap guide-layout">
+      <section class="guide" aria-labelledby="import-title">
+        <h2 id="import-title">Import the refresh Shortcut</h2>
+        <p>First complete SideStore setup, sign in and successfully refresh your apps manually. Open the shared shortcuts on your iPhone and review their names and actions before adding them.</p>
+        <p><a class="step-link" href="https://www.icloud.com/shortcuts/6c8742796c7b4d5fbc8100a8ea9115b4">Open shared Shortcut 1 ↗</a></p>
+        <p><a class="step-link" href="https://www.icloud.com/shortcuts/527cf8506e9840238065c3ab3e771f35">Open shared Shortcut 2 ↗</a></p>
+        <p class="small">Use the shortcut named <strong>SideStore Auto refresh</strong> for the refresh workflow. The automation example is a setup reference; importing a shortcut does not reliably create an enabled personal automation. The iCloud link names and recipient-side import have not been independently verified.</p>
+        <!-- MANUAL_DOWNLOADS -->
+        <h2>Schedule it once a day</h2>
+        <ol class="steps">
+          <li><div><h3>Review the workflow</h3><p>Check Wi-Fi, enable LocalDevVPN, wait five seconds, refresh all apps, then disable LocalDevVPN. Expand SideStore’s Refresh All Apps action and turn off Show When Run if available.</p></div></li>
+          <li><div><h3>Create a personal automation</h3><p>Open Shortcuts → Automation → + → Time of Day. Choose 8 pm (or a suitable time), Daily and Run Immediately. Select SideStore Auto refresh, or add a Run Shortcut action pointing to it.</p></div></li>
+          <li><div><h3>Test before relying on it</h3><p>Run the shortcut once. Confirm both SideStore and ReelGuard renew in My Apps and LocalDevVPN disconnects. Test a scheduled run with the phone locked. The workflow skips refresh when no Wi-Fi name is detected.</p></div></li>
+        </ol>
+      </section>
+      <aside class="side"><section class="check-card"><h2>Keep an eye on expiry</h2><p>iOS background execution and SideStore authentication can interrupt a refresh. If the workflow fails before the final action, the VPN may remain connected. Disconnect it manually when no signing operation is running. Check the actual expiry counters in SideStore regularly and refresh manually before expiry if needed.</p><p><a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore troubleshooting ↗</a></p></section></aside>
+      <section class="help"><h2>Software updates</h2><p>Refresh renews your current installation. Use SideStore to install newer ReelGuard versions separately. Automatic refresh is optional and its unattended reliability still needs device verification.</p><p><a href="../">Return to the installation guide</a></p></section>
+    </div>
+  </main>
+  <footer><div class="wrap foot"><span>ReelGuard</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
