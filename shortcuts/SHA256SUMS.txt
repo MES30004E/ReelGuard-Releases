@@ -1,0 +1,2 @@
+5f25524bfa1b0a9c33a26d7e83f0cda1ce15ed5a52a1313552fc3fffde0b6d95  SideStore-Auto-Refresh.shortcut
+c31f4883b3d74be1cb96c62bd0d5b016c1f9fcd05c27c8276957c976c64bd83e  SideStore-Automation.shortcut
