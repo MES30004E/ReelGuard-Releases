@@ -1,17 +1,15 @@
 (async () => {
     'use strict';
-    const {contentBase: base, repository} = document.documentElement.dataset;
+    const {contentBase: base} = document.documentElement.dataset;
     const video = document.getElementById('tutorial-video');
     const status = document.getElementById('tutorial-status');
     const description = document.getElementById('tutorial-description');
     const external = document.getElementById('tutorial-external');
-    const manage = document.getElementById('tutorial-manage');
     const options = {
         credentials: 'omit', redirect: 'error', cache: 'no-cache',
         signal: AbortSignal.timeout(7000)
     };
 
-    if (repository) manage.hidden = false;
     if (location.protocol === 'file:') return;
 
     async function readText(filename) {
