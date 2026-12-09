@@ -161,3 +161,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid #bc8820; outline-
   .intro { background: #103a32 }
   .check-card { background: var(--surface) }
 }
+
+.tutorial { max-width: 50rem; padding-block: clamp(2.6rem, 6vw, 5.2rem); }
+.tutorial h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 1.5rem; }
+.tutorial video { display: block; width: 100%; max-height: 65vh; background: #0c2721; border-radius: 1rem; }
+.tutorial [hidden] { display: none; }
+.tutorial #tutorial-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tutorial .how-to { margin-top: 1.5rem; }
+.topbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }

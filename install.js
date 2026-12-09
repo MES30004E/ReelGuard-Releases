@@ -37,14 +37,15 @@
         const [owner, repo] = repository.split('/');
         const host = owner.toLowerCase() + '.github.io';
         const root = 'https://' + host + (host === repo.toLowerCase() ? '/' : '/' + repo + '/');
-        const source = root + (channel === 'preview' ? 'preview/' + version + '/' : '') + 'source.json';
+        const pinnedSource = root + (channel === 'preview' ? 'preview/' + version + '/' : '') + 'source.json';
+        const source = channel === 'preview' ? root + 'preview/source.json' : pinnedSource;
         const catalog = await readMetadata('./source.json');
         const app = catalog?.apps?.[0];
         const latest = app?.versions?.[0];
         const ipa = release.assets[ipaName];
-        const download = channel === 'preview' ? new URL(ipaName, source).href
+        const download = channel === 'preview' ? new URL(ipaName, pinnedSource).href
             : 'https://github.com/' + repository + '/releases/download/v' + version + '/' + ipaName;
-        if (catalog?.sourceURL !== source || catalog.apps?.length !== 1 || app?.name !== 'ReelGuard'
+        if (catalog?.sourceURL !== pinnedSource || catalog.apps?.length !== 1 || app?.name !== 'ReelGuard'
             || app.bundleIdentifier !== release.bundleIdentifier
             || !latest || latest.version !== version || latest.buildVersion !== build || latest.minOSVersion !== minimumIos
             || app.downloadURL !== download || latest.size !== ipa.size || latest.sha256 !== ipa.sha256 || latest.downloadURL !== download) {

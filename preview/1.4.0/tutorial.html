@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB" data-content-base="../../" data-repository="MES30004E/ReelGuard-Releases">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103a32">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ReelGuard tutorial</title>
+  <link rel="icon" type="image/png" href="./shield.png">
+  <link rel="stylesheet" href="./install.css">
+  <script src="./tutorial.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tutorial</a>
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="./"><img src="./shield.png" width="36" height="36" alt="">ReelGuard</a>
+      <nav aria-label="On this site">
+        <a href="./">Install</a><a href="./tutorial.html" aria-current="page">Tutorial</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap tutorial" id="main">
+    <h1>ReelGuard tutorial</h1>
+    <video id="tutorial-video" controls playsinline preload="none" aria-label="ReelGuard installation tutorial" hidden></video>
+    <p id="tutorial-status" role="status">The video appears here when it’s published.</p>
+    <p id="tutorial-description" hidden></p>
+    <a class="script-link" href="./installation-guide.html">Open the illustrated guide <span aria-hidden="true">→</span></a>
+    <details class="how-to" id="tutorial-manage" hidden>
+      <summary>Manage tutorial on GitHub</summary>
+      <div class="answer">
+        <p>Repository maintainers can publish a video and description to this page.</p>
+        <ol>
+          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/upload/gh-pages/tutorial-content">Upload the video</a> as <strong>video.mp4</strong>. GitHub’s browser uploader accepts up to 25 MiB per file. An MP4 with H.264 video and AAC audio works on iPhone and iPad.</li>
+          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/description.txt">Edit the description</a> in plain text. Commit changes to <strong>gh-pages</strong>. GitHub Pages will update the Tutorial tab.</li>
+        </ol>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
