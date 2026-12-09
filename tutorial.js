@@ -50,6 +50,20 @@
             external.querySelector('a').href = 'https://www.youtube.com/watch?v=' + id;
             external.hidden = false;
             status.hidden = true;
+            const player = document.getElementById('tutorial-player');
+            const placeholder = document.getElementById('tutorial-player-placeholder');
+            const play = document.getElementById('tutorial-play');
+            player.hidden = false;
+            play.addEventListener('click', () => {
+                const frame = document.createElement('iframe');
+                frame.title = 'ReelGuard installation tutorial on YouTube';
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                frame.allowFullscreen = true;
+                frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+                placeholder.replaceWith(frame);
+                frame.focus();
+            }, {once: true});
         })()
     ]);
 })();

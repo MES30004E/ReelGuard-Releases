@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103a32">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <title>ReelGuard tutorial</title>
   <link rel="icon" type="image/png" href="./shield.png">
   <link rel="stylesheet" href="./install.css">
@@ -15,9 +15,9 @@
   <a class="skip" href="#main">Skip to tutorial</a>
   <header class="mast">
     <div class="wrap topbar">
-      <a class="brand" href="./"><img src="./shield.png" width="36" height="36" alt="">ReelGuard</a>
+      <a class="brand" href="./" target="_blank" rel="noopener noreferrer"><img src="./shield.png" width="36" height="36" alt="">ReelGuard</a>
       <nav aria-label="On this site">
-        <a href="./">Install</a><a href="./tutorial.html" aria-current="page">Tutorial</a>
+        <a href="./" target="_blank" rel="noopener noreferrer">Install</a><a href="./tutorial.html" aria-current="page">Tutorial</a>
       </nav>
     </div>
   </header>
@@ -26,16 +26,22 @@
     <video id="tutorial-video" controls playsinline preload="none" aria-label="ReelGuard installation tutorial" hidden></video>
     <p id="tutorial-status" role="status">The video appears here when it’s published.</p>
     <p id="tutorial-description" hidden></p>
-    <p id="tutorial-external" hidden><a rel="noreferrer">Watch the tutorial on YouTube <span aria-hidden="true">↗</span></a></p>
-    <a class="script-link" href="./installation-guide.html">Open the illustrated guide <span aria-hidden="true">→</span></a>
+    <section id="tutorial-player" class="tutorial-player" aria-label="YouTube tutorial player" hidden>
+      <div class="tutorial-player-placeholder" id="tutorial-player-placeholder">
+        <button id="tutorial-play" class="script-link tutorial-play" type="button">▶ Play tutorial</button>
+        <p>YouTube loads only when you choose to play.</p>
+      </div>
+    </section>
+    <p id="tutorial-external" hidden><a target="_blank" rel="noopener noreferrer">Watch the tutorial on YouTube <span aria-hidden="true">↗</span></a></p>
+    <a class="script-link" href="./installation-guide.html" target="_blank" rel="noopener noreferrer">Open the illustrated guide <span aria-hidden="true">→</span></a>
     <details class="how-to" id="tutorial-manage" hidden>
       <summary>Manage tutorial on GitHub</summary>
       <div class="answer">
         <p>Repository maintainers can publish a video and description to this page.</p>
         <ol>
-          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/upload/gh-pages/tutorial-content">Upload the video</a> as <strong>video.mp4</strong>. GitHub’s browser uploader accepts up to 25 MiB per file. An MP4 with H.264 video and AAC audio works on iPhone and iPad.</li>
-          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/description.txt">Edit the description</a> in plain text. Commit changes to <strong>gh-pages</strong>. GitHub Pages will update the Tutorial tab.</li>
-          <li>For a larger upload, use Git to push an MP4 up to 100 MiB, or <a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/external-url.txt">set an optional public or unlisted YouTube link</a>. Leave the file empty to hide the link.</li>
+          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/upload/gh-pages/tutorial-content" target="_blank" rel="noopener noreferrer">Upload the video</a> as <strong>video.mp4</strong>. GitHub’s browser uploader accepts up to 25 MiB per file. An MP4 with H.264 video and AAC audio works on iPhone and iPad.</li>
+          <li><a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/description.txt" target="_blank" rel="noopener noreferrer">Edit the description</a> in plain text. Commit changes to <strong>gh-pages</strong>. GitHub Pages will update the Tutorial tab.</li>
+          <li>For a larger upload, use Git to push an MP4 up to 100 MiB, or <a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/external-url.txt" target="_blank" rel="noopener noreferrer">set an optional public or unlisted YouTube video</a>. Leave the file empty to hide the player and link.</li>
         </ol>
       </div>
     </details>

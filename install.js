@@ -12,6 +12,10 @@
     function showLink(id, href) {
         const link = element(id);
         link.href = href;
+        if (!link.hasAttribute('download') && !href.startsWith('#') && !/^(?!https?:)[a-z][a-z0-9+.-]*:/i.test(href)) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+        }
         link.hidden = false;
     }
     function message(text) {
