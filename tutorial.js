@@ -4,6 +4,7 @@
     const video = document.getElementById('tutorial-video');
     const status = document.getElementById('tutorial-status');
     const description = document.getElementById('tutorial-description');
+    const external = document.getElementById('tutorial-external');
     const manage = document.getElementById('tutorial-manage');
     const options = {
         credentials: 'omit', redirect: 'error', cache: 'no-cache',
@@ -12,6 +13,12 @@
 
     if (repository) manage.hidden = false;
     if (location.protocol === 'file:') return;
+
+    async function readText(filename) {
+        const response = await fetch(base + 'tutorial-content/' + filename, options);
+        if (!response.ok || !response.headers.get('Content-Type')?.startsWith('text/plain')) return '';
+        return (await response.text()).trim().slice(0, 4000);
+    }
 
     const videoURL = base + 'tutorial-content/video.mp4';
     await Promise.allSettled([
@@ -28,10 +35,21 @@
             status.hidden = true;
         })(),
         (async () => {
-            const response = await fetch(base + 'tutorial-content/description.txt', options);
-            if (!response.ok || !response.headers.get('Content-Type')?.startsWith('text/plain')) return;
-            description.textContent = (await response.text()).trim().slice(0, 4000);
+            description.textContent = await readText('description.txt');
             description.hidden = !description.textContent;
+        })(),
+        (async () => {
+            const shared = new URL(await readText('external-url.txt'));
+            if (shared.protocol !== 'https:' || shared.username || shared.password || shared.port) return;
+            const id = shared.hostname === 'youtu.be'
+                ? shared.pathname.slice(1)
+                : shared.hostname === 'www.youtube.com' && shared.pathname === '/watch'
+                    ? shared.searchParams.get('v')
+                    : '';
+            if (!id || !/^[\w-]{11}$/.test(id)) return;
+            external.querySelector('a').href = 'https://www.youtube.com/watch?v=' + id;
+            external.hidden = false;
+            status.hidden = true;
         })()
     ]);
 })();

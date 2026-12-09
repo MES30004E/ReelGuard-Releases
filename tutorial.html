@@ -26,6 +26,7 @@
     <video id="tutorial-video" controls playsinline preload="none" aria-label="ReelGuard installation tutorial" hidden></video>
     <p id="tutorial-status" role="status">The video appears here when it’s published.</p>
     <p id="tutorial-description" hidden></p>
+    <p id="tutorial-external" hidden><a rel="noreferrer">Watch the tutorial on YouTube <span aria-hidden="true">↗</span></a></p>
     <a class="script-link" href="./installation-guide.html">Open the illustrated guide <span aria-hidden="true">→</span></a>
     <details class="how-to" id="tutorial-manage" hidden>
       <summary>Manage tutorial on GitHub</summary>
@@ -34,6 +35,7 @@
         <ol>
           <li><a href="https://github.com/MES30004E/ReelGuard-Releases/upload/gh-pages/tutorial-content">Upload the video</a> as <strong>video.mp4</strong>. GitHub’s browser uploader accepts up to 25 MiB per file. An MP4 with H.264 video and AAC audio works on iPhone and iPad.</li>
           <li><a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/description.txt">Edit the description</a> in plain text. Commit changes to <strong>gh-pages</strong>. GitHub Pages will update the Tutorial tab.</li>
+          <li>For a larger upload, use Git to push an MP4 up to 100 MiB, or <a href="https://github.com/MES30004E/ReelGuard-Releases/edit/gh-pages/tutorial-content/external-url.txt">set an optional public or unlisted YouTube link</a>. Leave the file empty to hide the link.</li>
         </ol>
       </div>
     </details>

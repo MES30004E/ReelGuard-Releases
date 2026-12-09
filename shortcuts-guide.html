@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103a32">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Automatic signing refresh · ReelGuard</title>
+  <link rel="icon" href="https://mes30004e.github.io/ReelGuard-Releases/shield.png">
+  <link rel="stylesheet" href="https://mes30004e.github.io/ReelGuard-Releases/install.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to refresh setup</a>
+  <header class="mast"><div class="wrap topbar">
+    <a class="brand" href="https://mes30004e.github.io/ReelGuard-Releases/"><img src="https://mes30004e.github.io/ReelGuard-Releases/shield.png" width="36" height="36" alt="">ReelGuard</a>
+    <nav aria-label="On this site"><a href="https://mes30004e.github.io/ReelGuard-Releases/">Install</a><a href="https://mes30004e.github.io/ReelGuard-Releases/tutorial.html">Tutorial</a></nav>
+  </div></header>
+  <main class="wrap tutorial" id="main">
+    <h1>Automatic signing refresh</h1>
+    <p>Complete SideStore setup and confirm a manual refresh before scheduling one. Refresh renews signing for the version already installed. Install software updates separately in SideStore.</p>
+    <ol class="steps">
+      <li><div>
+        <h2>Add SideStore Auto Refresh</h2>
+        <p><a class="script-link" href="https://www.icloud.com/shortcuts/6c8742796c7b4d5fbc8100a8ea9115b4">Import SideStore Auto Refresh ↗</a></p>
+        <p><a class="step-link" href="https://mes30004e.github.io/ReelGuard-Releases/shortcuts/SideStore-Auto-Refresh.shortcut" download>Download the signed Shortcut ↓</a></p>
+        <p>Review its actions after importing. The example disconnects LocalDevVPN after a successful run. To keep an existing connection, remove that action in your imported copy.</p>
+      </div></li>
+      <li><div>
+        <h2>Test on Wi-Fi</h2>
+        <p>Connect LocalDevVPN, then run the shortcut while unlocked. Open SideStore → My Apps and confirm that both SideStore and ReelGuard show renewed days. SideStore shows your actual signing expiry.</p>
+        <p>Expand SideStore’s Refresh All Apps action and turn off <strong>Show When Run</strong> if available. If a success dialogue still pauses the shortcut, tap <strong>Done</strong> and check whether the remaining actions ran.</p>
+      </div></li>
+      <li><div>
+        <h2>Schedule a personal automation</h2>
+        <p>In Shortcuts → Automation, select Time of Day, choose 8 pm or another suitable time, then select Daily and Run Immediately if offered. Run SideStore Auto Refresh and test a scheduled run with the phone locked.</p>
+        <p><a href="https://www.icloud.com/shortcuts/527cf8506e9840238065c3ab3e771f35">Import the Sidestore Automation example ↗</a> or <a href="https://mes30004e.github.io/ReelGuard-Releases/shortcuts/SideStore-Automation.shortcut" download>download its signed file ↓</a>. Create the personal trigger yourself in Shortcuts.</p>
+      </div></li>
+    </ol>
+    <details class="how-to"><summary>If a refresh skips or stops</summary><div class="answer">
+      <ul>
+        <li>When Wi-Fi is unavailable, this Shortcut skips renewal. In your imported copy, change that branch’s notification to “Signing refresh skipped. Connect to Wi-Fi and try again.”</li>
+        <li>The built-in five-second wait cannot confirm VPN readiness. If the Shortcut fails, check LocalDevVPN and use a manual refresh from My Apps.</li>
+        <li>An interrupted run may leave the VPN connected. When signing is idle, restore its previous state manually. Keep any VPN that was on before you began.</li>
+        <li>If Refresh All Apps is missing or fails repeatedly, use My Apps and turn on the periodic reminder in ReelGuard’s Software Update settings.</li>
+      </ul>
+      <p><a href="https://docs.sidestore.io/docs/troubleshooting/common-issues">SideStore troubleshooting ↗</a> · <a href="https://mes30004e.github.io/ReelGuard-Releases/shortcuts/SHA256SUMS.txt">Signed file checksums</a></p>
+    </div></details>
+  </main>
+</body>
+</html>
