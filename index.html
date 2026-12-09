@@ -27,8 +27,7 @@
           <h1 id="page-title">An Instagram viewer on your terms<span>.</span></h1>
           <p>Open Instagram in ReelGuard on iPhone or iPad. Keep your inbox, profiles and everyday photos. Choose which Reels and recommendations to hide.</p>
           <div class="actions">
-            <a class="primary install-hero" href="#native">Install with SideStore <span aria-hidden="true">↓</span></a>
-            <a class="primary only-pending" href="./preview/1.4.1/" target="_blank" rel="noopener noreferrer">View acceptance preview <span aria-hidden="true">→</span></a>
+            <a class="primary install-hero" href="#native">Get ReelGuard <span aria-hidden="true">↓</span></a>
             <a class="alternative" href="#choices">Choose a browser setup <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -37,7 +36,7 @@
     </section>
     <div class="release-strip"><div class="wrap strip-content">
       <span class="strip-label" id="channel-title">
-        <span class="only-preview">Acceptance preview</span><span class="only-pending">Stable release pending</span><span class="only-stable">Stable release</span><span class="only-local">Local build</span>
+        <span class="only-preview">Acceptance preview</span><span class="only-pending">Acceptance preview</span><span class="only-stable">Stable release</span><span class="only-local">Local build</span>
       </span>
       <span class="build-detail">Version 1.4.1 · Build 8</span>
       <span>Native app · iOS / iPadOS 17.0+</span>
@@ -57,14 +56,14 @@
         <h2 id="native-title">Install the native viewer</h2>
         <p class="summary">The viewer includes its filters. You can read this guide and download ReelGuard without a GitHub account. Installing the app requires SideStore and your own Apple Account. Set up SideStore once on a computer, then use it on your phone to install, update and renew ReelGuard.</p>
         <div class="channel-note only-preview"><strong>Testing build.</strong> The previous 1.3.1 preview passed installation, sign-in and manual renewal on an iPhone. This candidate needs a fresh shared-Reel check. <a href="../../" target="_blank" rel="noopener noreferrer">Visit the stable channel</a>.</div>
-        <div class="channel-note only-pending"><strong>The first stable release is being tested.</strong> For device testing, use the separate <a href="./preview/1.4.1/" target="_blank" rel="noopener noreferrer">acceptance preview</a>. Stable downloads will appear here after verification.</div>
+        <div class="channel-note only-pending"><strong>Acceptance preview.</strong> This is the current test build. A stable release will appear after the iPhone checks pass.</div>
 
         <div class="install-card">
           <h3>Already have SideStore?</h3>
-          <p>Connect to Wi-Fi and LocalDevVPN on your iPhone. Add the source, open its ReelGuard listing and choose <strong>Get</strong>.</p>
+          <p>Connect to Wi-Fi and LocalDevVPN on your iPhone. For a first install, add the source and choose <strong>Free</strong>. For an existing install, open <strong>My Apps</strong> and use an offered update. If the new source shows Free, keep your existing app installed and check the recovery steps below.</p>
           <div id="source-actions" hidden>
             <div class="source-buttons">
-              <a class="script-link" id="add-source">Add to SideStore <span aria-hidden="true">↗</span></a>
+              <a class="script-link" id="add-source">Install or update with SideStore <span aria-hidden="true">↗</span></a>
               <button id="copy-source" class="button-secondary" type="button">Copy source URL</button>
             </div>
             <div class="source-field">
@@ -74,7 +73,6 @@
             <p id="copy-result" class="feedback" role="status"></p>
             <p class="small">If SideStore stays closed, copy the address and add it from SideStore’s Sources screen. The IPA download below is another way to install through SideStore. <a id="source-fallback">View the source file</a>.</p>
           </div>
-          <p class="only-pending small">The stable source has no app to install yet.</p>
           <p id="release-status" role="status" tabindex="-1" hidden></p>
           <button id="retry-metadata" type="button" class="button-secondary" hidden>Retry release check</button>
           <noscript><p>Enable JavaScript to check this channel’s files and show its install links.</p></noscript>
@@ -105,9 +103,8 @@
           <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues.html#login-errors-503--22441--45063" target="_blank" rel="noopener noreferrer">SideStore’s login troubleshooting ↗</a></div>
         </details>
         <details class="how-to" id="download"><summary>Download the IPA to install with SideStore</summary>
-          <div class="answer"><p>Save the file to Files on your phone. In SideStore, choose <strong>My Apps → +</strong> and select it. Keep the Safari extension if you want the built-in Safari filter. The native viewer works independently.</p>
+          <div class="answer"><p>Save the file to Files on your phone. In SideStore, choose <strong>My Apps → +</strong> and select it. Keep the Safari extension if you want the built-in Safari filter. The native viewer works independently. For an in-place upgrade, use the original Apple Account and signing settings. Stop if SideStore asks you to remove the existing app or shows a bundle identity conflict.</p>
             <a class="step-link" id="native-download" download="ReelGuard.ipa" hidden>Download ReelGuard IPA ↓</a>
-            <p class="only-pending">The stable IPA will be available after device verification.</p>
           </div>
         </details>
       </section>
@@ -119,7 +116,6 @@
         </section>
         <section class="release-box">
           <h2>Release details</h2>
-          <p class="only-pending">No stable version is available yet.</p>
           <a id="release-notes" hidden>Release notes <span aria-hidden="true">↗</span></a>
           <a id="checksums" hidden>File checksums <span aria-hidden="true">↗</span></a>
           <a id="history" hidden>Release history <span aria-hidden="true">↗</span></a>
@@ -146,7 +142,7 @@
             <li>Open this guide in Safari, then open the ReelGuard script below. Choose <strong>Page Menu → Userscripts → Tap to install</strong> and confirm. Allow access to this download page if prompted.</li>
             <li>Prefer Files? Save <strong>ReelGuard.user.js</strong> in the folder shown by Userscripts. From the native app, use <strong>Settings → Installation &amp; recovery → Set up Safari backup → Download userscript</strong>. After verification, choose <strong>Choose Userscripts folder</strong> or <strong>Save to Files</strong>. The bundled copy can also be exported offline. Open Userscripts in Safari’s Page Menu and let the popup finish loading.</li>
             <li>Type <strong>instagram.com</strong> into Safari’s address bar. In Page Menu, allow Userscripts on this website and reload. Tap the jade shield, choose <strong>Reels only</strong> and try opening a Reel. Pause and try again. Your inbox and ordinary photos should still open.</li>
-          </ol><a class="script-link" id="script-download" hidden>Open ReelGuard script ↗</a><p class="only-pending">The stable script will appear after verification. For testing, use the <a href="./preview/1.4.1/#safari" target="_blank" rel="noopener noreferrer">Safari instructions for the acceptance preview</a>.</p>
+          </ol><a class="script-link" id="script-download" hidden>Open ReelGuard script ↗</a>
           <p><a class="step-link" href="https://github.com/quoid/userscripts#installation" target="_blank" rel="noopener noreferrer">Userscripts installation instructions ↗</a></p></div>
         </details>
         <details><summary>Manage Safari filters and updates</summary><div class="answer">
@@ -183,7 +179,6 @@
         <details id="orion-setup"><summary>Already using Orion? Try the experimental extension</summary><div class="answer">
           <p>Orion supports installing WebExtensions from Files. ReelGuard’s ZIP still needs a physical iPhone or iPad test for import, filtering, storage and updates. The native viewer and Safari are the supported choices.</p>
           <a class="step-link" id="orion-download" download="ReelGuard-Orion.zip" hidden>Save experimental Orion ZIP ↓</a>
-          <p class="only-pending">The experimental ZIP is available in the <a href="./preview/1.4.1/#other-browsers" target="_blank" rel="noopener noreferrer">acceptance preview</a>.</p>
           <ol><li>Save the ZIP in Files. In Orion’s <strong>… → Settings → Extensions</strong>, allow third-party extensions.</li>
           <li>Open <strong>… → Extensions → +</strong>, select the file installation option and choose the ZIP. Review access to Instagram. The menu is at the bottom right on iPhone and the upper right on iPad.</li>
           <li>Open Instagram in Orion and look for the jade shield. Try a Reel, pause and reopen the same page. Quit and reopen Orion to check your settings. If the import or shield fails, <a href="#native">open the native viewer</a> or <a href="#bundled-safari">use Safari</a>.</li></ol>
@@ -196,6 +191,10 @@
       </section>
       <section id="help" class="help" aria-labelledby="help-title">
         <h2 id="help-title">Updates &amp; help</h2>
+        <details><summary>SideStore timed out (−1001)</summary><div class="answer">
+          <p>Try one manual refresh in SideStore → My Apps. If it fails, open SideStore Settings → Error Log and select the newest matching entry. Note the operation, error domain and code, and the failing hostname if shown. Keep full URLs, account details and pairing information private.</p>
+          <p>Leave the current apps, Apple Account, and pairing file in place. If SideStore reports an IPA download timeout, try the verified manual download on the same Wi-Fi. If refreshing SideStore itself also times out, the failure may be in a shared SideStore service or install step. <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues" target="_blank" rel="noopener noreferrer">SideStore troubleshooting ↗</a></p>
+        </div></details>
         <details id="recovery"><summary>The native app has expired</summary><div class="answer">
           <p>Open Safari yourself, visit <strong>instagram.com</strong> in your prepared profile and check the jade shield. App Store Userscripts runs the saved script independently of ReelGuard and SideStore. A copy of Userscripts signed with a free Personal Team also needs renewal.</p>
           <p>If you are setting up Safari now, follow the <a href="#safari">Safari guide</a>. Bookmark <a href="https://github.com/quoid/userscripts#installation" target="_blank" rel="noopener noreferrer">the official Userscripts instructions</a> and this version’s GitHub recovery guide outside ReelGuard. While the viewer works, use <strong>Settings → Installation &amp; recovery → Save offline recovery guide</strong> to keep instructions in Files.</p>

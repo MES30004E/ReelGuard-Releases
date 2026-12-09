@@ -130,8 +130,6 @@ footer { border-top: 1px solid var(--line); color: var(--soft) }
 .only-preview, .only-pending, .only-stable, .only-local { display: none }
 [data-channel="preview"] .only-preview, [data-channel="pending"] .only-pending,
 [data-channel="stable"] .only-stable, [data-channel="local"] .only-local { display: revert }
-[data-channel="pending"] .build-detail, [data-channel="pending"] .install-hero { display: none }
-[data-channel="pending"] .actions .only-pending { display: inline-flex }
 button, input { font: inherit }
 button:focus-visible, input:focus-visible { outline: 3px solid #bc8820; outline-offset: 3px }
 .intro { background: radial-gradient(ellipse at 74% 30%, #1d574b 0, #103a32 56%); }

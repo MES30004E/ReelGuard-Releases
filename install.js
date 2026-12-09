@@ -1,6 +1,8 @@
 (async () => {
     'use strict';
     const {channel, version, build, minimumIos, repository} = document.documentElement.dataset;
+    const preview = channel === 'preview' || channel === 'pending';
+    const packagePath = channel === 'pending' ? './preview/' + version + '/' : './';
     const element = id => document.getElementById(id);
     const status = element('release-status');
     const retry = element('retry-metadata');
@@ -23,11 +25,11 @@
         status.hidden = false;
     }
     function showDownloads() {
-        showLink('native-download', './' + ipaName);
-        showLink('script-download', './ReelGuard.user.js');
-        showLink('orion-download', './ReelGuard-Orion.zip');
-        showLink('release-notes', './RELEASE-NOTES.md');
-        showLink('checksums', './SHA256SUMS.txt');
+        showLink('native-download', packagePath + ipaName);
+        showLink('script-download', packagePath + 'ReelGuard.user.js');
+        showLink('orion-download', packagePath + 'ReelGuard-Orion.zip');
+        showLink('release-notes', packagePath + 'RELEASE-NOTES.md');
+        showLink('checksums', packagePath + 'SHA256SUMS.txt');
     }
     async function readMetadata(path) {
         const response = await fetch(path, {
@@ -41,15 +43,15 @@
         const [owner, repo] = repository.split('/');
         const host = owner.toLowerCase() + '.github.io';
         const root = 'https://' + host + (host === repo.toLowerCase() ? '/' : '/' + repo + '/');
-        const pinnedSource = root + (channel === 'preview' ? 'preview/' + version + '/' : '') + 'source.json';
-        const source = channel === 'preview' ? root + 'preview/source.json' : pinnedSource;
-        const catalog = await readMetadata('./source.json');
+        const source = root + (preview ? 'preview/' : '') + 'source.json';
+        const sourcePath = preview ? (channel === 'pending' ? './preview/' : '../') + 'source.json' : './source.json';
+        const catalog = await readMetadata(sourcePath);
         const app = catalog?.apps?.[0];
         const latest = app?.versions?.[0];
         const ipa = release.assets[ipaName];
-        const download = channel === 'preview' ? new URL(ipaName, pinnedSource).href
+        const download = preview ? new URL('preview/' + version + '/' + ipaName, root).href
             : 'https://github.com/' + repository + '/releases/download/v' + version + '/' + ipaName;
-        if (catalog?.sourceURL !== pinnedSource || catalog.apps?.length !== 1 || app?.name !== 'ReelGuard'
+        if (catalog?.sourceURL !== source || catalog.identifier !== 'com.reelguard.source' + (preview ? '.preview' : '') || catalog.apps?.length !== 1 || app?.name !== 'ReelGuard'
             || app.bundleIdentifier !== release.bundleIdentifier
             || !latest || latest.version !== version || latest.buildVersion !== build || latest.minOSVersion !== minimumIos
             || app.downloadURL !== download || latest.size !== ipa.size || latest.sha256 !== ipa.sha256 || latest.downloadURL !== download) {
@@ -59,7 +61,7 @@
         showLink('source-fallback', source);
         const field = element('source-url');
         field.value = source;
-        element('copy-source').addEventListener('click', async () => {
+        element('copy-source').onclick = async () => {
             try {
                 await navigator.clipboard.writeText(source);
                 element('copy-result').textContent = 'Source URL copied.';
@@ -68,7 +70,7 @@
                 field.select();
                 element('copy-result').textContent = 'Source address selected. Use Copy in the selection menu.';
             }
-        });
+        };
         element('source-actions').hidden = false;
     }
     function validAsset(asset) {
@@ -88,13 +90,9 @@
             element('github-guide').textContent = (stable ? 'Recovery guide' : 'Preview recovery guide') + ' on GitHub ↗';
             showLink('github-guide', github + guide);
         }
-        if (channel === 'pending') {
-            if (validRepo) showLink('history', 'https://github.com/' + repository + '/releases');
-            return;
-        }
         if (location.protocol === 'file:') {
-            showDownloads();
-            message('Local release folder. Open the hosted page on your phone to add the SideStore source.');
+            if (channel !== 'pending') showDownloads();
+            message('Open the hosted page on your phone to check the current release and add the SideStore source.');
             return;
         }
         retry.disabled = true;
@@ -103,29 +101,30 @@
             link.hidden = true;
             link.removeAttribute('href');
         }
+        element('source-actions').hidden = true;
         message('Checking release files…');
         try {
-            const release = await readMetadata('./version.json');
-            if (release?.schemaVersion !== 1 || release.version !== version || release.channel !== channel
+            const release = await readMetadata(packagePath + 'version.json');
+            if (release?.schemaVersion !== 1 || release.version !== version || release.channel !== (preview ? 'preview' : channel)
                 || release.buildVersion !== build || release.minimumIOS !== minimumIos
                 || (channel !== 'local' && (!validRepo || release.repository !== repository))) {
                 throw new Error('Inconsistent build');
             }
             if (validAsset(release.assets?.['ReelGuard.user.js'])) {
-                showLink('script-download', './ReelGuard.user.js');
-                if (channel === 'preview') {
+                showLink('script-download', packagePath + 'ReelGuard.user.js');
+                if (preview) {
                     showLink('script-mirror', 'https://raw.githubusercontent.com/' + repository + previewFolder + 'ReelGuard.user.js');
                 } else if (channel === 'stable') {
                     showLink('script-mirror', github + '/releases/download/v' + version + '/ReelGuard.user.js');
                 }
             }
-            if (validAsset(release.assets?.['RELEASE-NOTES.md'])) showLink('release-notes', './RELEASE-NOTES.md');
-            if (validAsset(release.assets?.['ReelGuard-Orion.zip'])) showLink('orion-download', './ReelGuard-Orion.zip');
+            if (validAsset(release.assets?.['RELEASE-NOTES.md'])) showLink('release-notes', packagePath + 'RELEASE-NOTES.md');
+            if (validAsset(release.assets?.['ReelGuard-Orion.zip'])) showLink('orion-download', packagePath + 'ReelGuard-Orion.zip');
             if (!validAsset(release.assets?.[ipaName])) {
                 throw new Error('Missing native package');
             }
-            showLink('native-download', './' + ipaName);
-            showLink('checksums', './SHA256SUMS.txt');
+            showLink('native-download', packagePath + ipaName);
+            showLink('checksums', packagePath + 'SHA256SUMS.txt');
             if (channel === 'local') {
                 message('Local build. Open the hosted page on your phone to add the SideStore source.');
             } else {
